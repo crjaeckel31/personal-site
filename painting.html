@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painting – Chris Jaeckel</title>
+  <meta name="description" content="Paintings by Chris Jaeckel.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'><path d='M0 0h1v1H0z'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="painting">
+
+  <header class="side">
+    <p class="name"><a href="index.html">Chris Jaeckel</a></p>
+
+    <nav class="index" aria-label="Site">
+      <ul>
+        <!-- <li><a href="professional.html">Professional</a></li> -->
+        <li>
+          <a href="painting.html" aria-current="page">Painting</a>
+          <ul class="works">
+            <li><a href="#morning-on-the-lake">Morning on the Lake <span>2026</span></a></li>
+            <li><a href="#boatride">Boatride <span>2024</span></a></li>
+            <li><a href="#violet-in-the-field">Violet in the Field <span>2023</span></a></li>
+            <li><a href="#oh-my-guinness">Oh My Guinness! <span>2023</span></a></li>
+          </ul>
+        </li>
+        <!--
+        <li><a href="music.html">Music</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        -->
+      </ul>
+    </nav>
+  </header>
+
+  <!-- To add a painting: copy one <section class="work"> block, change the id, file name, title and year,
+       then add a matching line to the list above and to the one in index.html. Newest goes first.
+       The <h2> title only shows on phones, where the list on the left is hidden. -->
+  <main class="stage">
+    <h1 class="hidden">Painting</h1>
+
+    <section class="work" id="morning-on-the-lake">
+      <figure>
+        <div class="frame"><img src="images/morning-on-the-lake.jpg" width="2000" height="1567" alt="Painting of a lakeside yard in early light, with a yellow house, tall trees, a stone fireplace and a swing"></div>
+        <figcaption>
+          <h2>Morning on the Lake (2026)</h2>
+          <p>Acrylic on canvas, 11" x 14"</p>
+          <p>A Christmas gift to my parents</p>
+          <p>I learned a lot while making this – about ways to approach a painting, what actually matters in a painting, and my own instincts, good and bad. As I've begun painting again, I realized that I treat it like a puzzle, trying to fit everything in its right place exactly and focusing on every color and detail</p>
+          <p>I learned that the color wheel has three axes: hue (the color itself, like red or green), value (how bright or dark the hue is), and chroma (how saturated the hue is). In this one, I focused on hue, but I realized that the most important of the three is actually value (and the relationships between the values). You can paint a scene in all the wrong colors but if the relationships between them are right, it'll look right</p>
+          <p>I used a pretty narrow brush for most of this, which allowed me to get small details, like the highlight on the tree trunks. It also extended the timeline, so I'm going to try limiting myself to bigger brushes to work on communicating those details with less fine control</p>
+          <p>This scene is a special place and holds a lot of memories, and it feels like I got to know it even better than I did before while making this</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="work" id="boatride">
+      <figure>
+        <div class="frame"><img src="images/boatride.jpg" width="2000" height="1484" alt="Painting of two curly-haired dogs, one big and one a puppy, looking out over a green lake from a boat"></div>
+        <figcaption>
+          <h2>Boatride (2024)</h2>
+          <p>Acrylic on canvas, 9" x 12"</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="work" id="violet-in-the-field">
+      <figure>
+        <div class="frame"><img src="images/violet-in-the-field.jpg" width="2000" height="1485" alt="Painting of a dark-haired, freckled woman lying on a pink blanket in the grass, eyes closed and smiling"></div>
+        <figcaption>
+          <h2>Violet in the Field (2023)</h2>
+          <p>Acrylic on canvas, 9" x 12"</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="work" id="oh-my-guinness">
+      <figure>
+        <div class="frame"><img src="images/oh-my-guinness.jpg" width="1491" height="2000" alt="Poster-style painting: a man in green runs with a glass and bottle of Guinness, chased by a smiling lion"></div>
+        <figcaption>
+          <h2>Oh My Guinness! (2023)</h2>
+          <p>Acrylic on canvas, 9" x 12"</p>
+        </figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <script src="site.js"></script>
+</body>
+</html>

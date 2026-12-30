@@ -1,0 +1,112 @@
+/* Black type, white page. The paintings are the only color on the site. */
+:root {
+  --black: #000;
+  --white: #fff;
+  --grey: #6f6f6f;
+  --blank: #ececec;   /* stands in for an image that isn't uploaded yet */
+  --edge: clamp(1.25rem, 2.2vw, 2.25rem);
+  --size: clamp(1.25rem, 1.75vw, 1.75rem);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  display: grid;
+  grid-template-columns: minmax(20rem, 34%) minmax(0, 1fr);
+  background: var(--white);
+  color: var(--black);
+  font: 400 var(--size)/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:focus-visible { outline: 2px solid var(--black); outline-offset: 4px; }
+
+/* Left column: name at the top, index at the foot. It stays put on every page. */
+.side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding: var(--edge);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  overflow-y: auto;
+}
+.name { font-size: inherit; font-weight: 700; }
+.index > ul > li + li { margin-top: 0.4em; }
+.works { padding-left: 1.4em; }
+.works span { color: var(--grey); }
+
+.painting .works a { color: var(--grey); }
+.painting .works a:hover,
+.painting .works a[aria-current] { color: var(--black); }
+
+/* Right column, home: the portrait runs to the edges, in black and white. */
+.home .stage { height: 100vh; height: 100svh; position: sticky; top: 0; }
+.portrait, .portrait img { width: 100%; height: 100%; }
+.portrait img { display: block; object-fit: cover; object-position: 48% 50%; filter: grayscale(1); }
+
+/* Pointing at a title on the home page shows that painting: whole, uncropped, in color. */
+.preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: var(--edge);
+  object-fit: contain;
+  background: var(--white);
+}
+
+/* Right column, paintings: one at a time, never cropped. */
+.painting .stage { padding: var(--edge); }
+.work { scroll-margin-top: var(--edge); }
+.work + .work { margin-top: 18vh; }
+figure img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - var(--edge) * 2 - 3.5rem);
+}
+/* Captions: plain typed text, like a note. */
+figcaption {
+  margin-top: 1.25rem;
+  max-width: 68ch;
+  font: clamp(0.875rem, 0.6rem + 0.5vw, 1.25rem)/1.55 Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0;
+}
+figcaption p + p { margin-top: 1.55em; }
+.work:last-child { margin-bottom: 10vh; }
+
+.blank { background: var(--blank); }
+.blank img { visibility: hidden; }
+figure .blank { aspect-ratio: 4 / 3; max-height: calc(100vh - var(--edge) * 2 - 3.5rem); max-width: 100%; }
+
+.hidden, figcaption h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 800px) {
+  body { display: block; }
+  .side { position: static; height: auto; }
+
+  .home { display: flex; flex-direction: column; min-height: 100svh; }
+  .home .side { display: contents; }
+  .home .name { order: 1; padding: var(--edge); }
+  .home .stage { order: 2; position: relative; height: 58svh; }
+  .home .index { order: 3; padding: var(--edge); }
+
+  .painting .works { display: none; }
+  .painting .side { flex-direction: row; }
+  .painting .stage { padding-top: 0.5rem; }
+  .work + .work { margin-top: 4.5rem; }
+  figure img { max-height: none; width: 100%; }
+  figcaption h2 { position: static; width: auto; height: auto; clip-path: none; font: inherit; font-weight: 700; }
+
+}
